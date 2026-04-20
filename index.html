@@ -64,4 +64,724 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',sans-serif;
 
 /* ── SHELL ── */
 .shell{display:flex;height:100vh;padding-top:var(--hdh)}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sbw);min-width:var(--sbw);background:var(--n0);border-right:1px solid rgba(255,255,255,.06);overflow-y:auto;display:flex;flex-direction:column;padding-bottom:24px}
+.sidebar::-webkit-scrollbar{width:0}
+.sb-alert{margin:10px 10px 4px;background:linear-gradient(90deg,rgba(220,38,38,.2),rgba(220,38,38,.08));border:1px solid rgba(220,38,38,.3);border-radius:8px;padding:8px 11px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.14s}
+.sb-alert:hover{background:linear-gradient(90deg,rgba(220,38,38,.3),rgba(220,38,38,.14))}
+.sb-al-ico{font-size:13px;flex-shrink:0}
+.sb-al-t{font-size:10.5px;font-weight:700;color:#fca5a5}
+.sb-al-s{font-size:9px;color:rgba(252,165,165,.55);font-family:'JetBrains Mono',monospace;margin-top:1px}
+.sb-al-badge{background:var(--r2);border-radius:10px;padding:1px 6px;font-size:9px;font-weight:800;color:#fff;font-family:'JetBrains Mono',monospace;animation:sbp 2s ease-in-out infinite}
+@keyframes sbp{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}50%{box-shadow:0 0 0 5px rgba(220,38,38,0)}}
+.sb-grp{margin-bottom:1px}
+.sb-lbl{font-size:8px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.2);padding:10px 14px 3px}
+.si{padding:7px 13px;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:500;color:rgba(255,255,255,.48);cursor:pointer;transition:.12s;border-left:2px solid transparent;user-select:none}
+.si:hover{color:rgba(255,255,255,.82);background:rgba(255,255,255,.05)}
+.si.on{color:#fff;background:rgba(72,120,248,.14);border-left-color:var(--b3);font-weight:600}
+.si-ic{width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35);flex-shrink:0;transition:.12s}
+.si.on .si-ic{background:rgba(72,120,248,.28);color:var(--b3)}
+
+/* ── Cancel/Amendment sidebar item — distinct pink accent ── */
+.si.si-ca{border-left-color:transparent}
+.si.si-ca:hover{background:rgba(236,72,153,.08)}
+.si.si-ca.on{background:rgba(236,72,153,.14);border-left-color:#ec4899;color:#fff}
+.si.si-ca.on .si-ic{background:rgba(236,72,153,.25);color:#f9a8d4}
+.si-ca .si-ic{color:#f9a8d4}
+
+.si-bdg{margin-left:auto;font-size:9px;padding:1px 5px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-weight:700;flex-shrink:0}
+.sib-r{background:rgba(220,38,38,.22);color:#fca5a5;border:1px solid rgba(220,38,38,.25)}
+.sib-a{background:rgba(217,119,6,.18);color:#fcd34d;border:1px solid rgba(217,119,6,.22)}
+.sib-p{background:rgba(236,72,153,.2);color:#f9a8d4;border:1px solid rgba(236,72,153,.25)}
+.sb-div{height:1px;background:rgba(255,255,255,.05);margin:5px 11px}
+
+.main{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--bg)}
+
+/* ── PAGES ── */
+.pg{display:none;padding:16px 20px 32px;animation:pgIn .17s ease}
+.pg.on{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* ── CANCEL/AMENDMENT PAGE ─ distinct identity ── */
+.ca-page-header{
+  background:linear-gradient(90deg,rgba(190,24,93,.06),rgba(124,58,237,.04));
+  border:1.5px solid rgba(190,24,93,.18);
+  border-radius:var(--r3px);padding:14px 18px;margin-bottom:16px;
+  display:flex;align-items:flex-start;gap:14px;
+}
+.ca-page-icon{
+  width:44px;height:44px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--p1),var(--p2));
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  box-shadow:0 3px 12px rgba(190,24,93,.3);
+}
+.ca-page-title{font-size:16px;font-weight:800;color:var(--p1);margin-bottom:3px;letter-spacing:-.3px}
+.ca-page-sub{font-size:11.5px;color:var(--ts);line-height:1.5}
+
+/* ── ALERT BANNER ── */
+.ab{border-radius:var(--r3px);padding:11px 15px;margin-bottom:14px;display:flex;align-items:flex-start;gap:12px;border:1.5px solid;box-shadow:var(--sh1)}
+.ab-r{background:linear-gradient(90deg,var(--rpale),#fff8f8);border-color:var(--rbrd)}
+.ab-a{background:linear-gradient(90deg,var(--apale),#fffdfa);border-color:var(--abrd)}
+.ab-p{background:linear-gradient(90deg,var(--ppale),#fdf8fc);border-color:var(--pbrd)}
+.ab-ico{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.ab-r .ab-ico{background:linear-gradient(135deg,var(--r2),var(--r3));box-shadow:0 2px 8px rgba(220,38,38,.3)}
+.ab-a .ab-ico{background:linear-gradient(135deg,var(--a2),var(--a3));box-shadow:0 2px 8px rgba(217,119,6,.3)}
+.ab-p .ab-ico{background:linear-gradient(135deg,var(--p1),var(--p2));box-shadow:0 2px 8px rgba(190,24,93,.3)}
+.ab-body{flex:1}
+.ab-title{font-size:12px;font-weight:700;margin-bottom:2px}
+.ab-r .ab-title{color:var(--r1)}.ab-a .ab-title{color:var(--a1)}.ab-p .ab-title{color:var(--p1)}
+.ab-desc{font-size:11px;color:var(--ts);line-height:1.5}
+.ab-btn{padding:5px 13px;border-radius:6px;font-size:10.5px;font-weight:700;cursor:pointer;border:none;font-family:'Inter',sans-serif;white-space:nowrap;align-self:flex-start;transition:.12s}
+.ab-r .ab-btn{background:var(--r2);color:#fff}.ab-a .ab-btn{background:var(--a2);color:#fff}.ab-p .ab-btn{background:var(--p1);color:#fff}
+
+/* ── SECTION HEADER ── */
+.sec{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.sec.mt{margin-top:18px}
+.sec-acc{width:3px;height:14px;border-radius:2px;flex-shrink:0}
+.sa-b{background:linear-gradient(180deg,var(--b1),var(--b3))}
+.sa-r{background:linear-gradient(180deg,var(--r1),var(--r3))}
+.sa-a{background:linear-gradient(180deg,var(--a1),var(--a3))}
+.sa-g{background:linear-gradient(180deg,var(--g1),var(--g3))}
+.sa-p{background:linear-gradient(180deg,var(--p1),var(--p2))}
+.sa-v{background:linear-gradient(180deg,var(--v1),var(--v3))}
+.sec-title{font-size:11px;font-weight:700;color:var(--t0);text-transform:uppercase;letter-spacing:.5px}
+.sec-rule{flex:1;height:1px;background:var(--bd)}
+.sec-note{font-size:9.5px;color:var(--tm);font-family:'JetBrains Mono',monospace}
+.sec-stabs{display:flex;gap:3px;margin-left:6px}
+.stab{padding:3px 9px;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--bd);color:var(--ts);background:var(--s0);transition:.12s;user-select:none}
+.stab:hover{border-color:var(--b3);color:var(--b1)}
+.stab.on{background:var(--bpale);border-color:var(--b3);color:var(--b1)}
+/* Pink tab variant for C/A page */
+.stab-p{border-color:rgba(190,24,93,.2);color:var(--p1);background:var(--ppale)}
+.stab-p.on{background:var(--ppale);border-color:var(--p1);color:var(--p1)}
+
+/* ── KPI STRIP ── */
+.ks{display:flex;gap:9px;margin-bottom:13px;flex-wrap:wrap}
+.kb{flex:1;min-width:100px;background:var(--s0);border:1.5px solid var(--bd);border-radius:var(--r3px);padding:11px 13px;position:relative;overflow:hidden}
+.kb::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;border-radius:var(--r3px) var(--r3px) 0 0}
+.kb-b::before{background:linear-gradient(90deg,var(--b1),var(--b3))}
+.kb-g::before{background:linear-gradient(90deg,var(--g1),var(--g3))}
+.kb-r::before{background:linear-gradient(90deg,var(--r1),var(--r3))}
+.kb-a::before{background:linear-gradient(90deg,var(--a1),var(--a3))}
+.kb-v::before{background:linear-gradient(90deg,var(--v1),var(--v3))}
+.kb-p::before{background:linear-gradient(90deg,var(--p1),var(--p2))}
+.kb-lbl{font-size:8.5px;font-weight:600;font-family:'JetBrains Mono',monospace;letter-spacing:.5px;text-transform:uppercase;color:var(--tm);margin-bottom:3px}
+.kb-val{font-size:22px;font-weight:800;color:var(--t0);letter-spacing:-.5px;line-height:1;margin-bottom:2px}
+.kb-val.sm{font-size:16px}
+.kb-hint{font-size:10px;color:var(--ts);display:flex;align-items:center;gap:4px}
+.kb-subs{display:flex;gap:10px;margin-top:6px;padding-top:6px;border-top:1px solid var(--bd)}
+.kb-sl{font-size:8px;color:var(--tq);font-family:'JetBrains Mono',monospace;text-transform:uppercase}
+.kb-sv{font-size:12px;font-weight:600;color:var(--tx)}
+
+/* ── CHIPS ── */
+.chip{display:inline-flex;align-items:center;gap:2px;font-size:9px;font-weight:700;padding:1.5px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.cu{background:var(--gpale);color:var(--g1)}
+.cd{background:var(--rpale);color:var(--r2)}
+.cw{background:var(--apale);color:var(--a1)}
+.cp{background:var(--ppale);color:var(--p1)}
+.cn{background:var(--s2);color:var(--ts)}
+
+/* ── CARD ── */
+.card{background:var(--s0);border:1.5px solid var(--bd);border-radius:var(--r3px);overflow:hidden;margin-bottom:12px;box-shadow:var(--sh1)}
+/* Pink-bordered card for C/A module */
+.card-ca{border-color:rgba(190,24,93,.2);box-shadow:0 2px 12px rgba(190,24,93,.06)}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid var(--bd);background:var(--s1)}
+.ch-ca{background:linear-gradient(90deg,rgba(190,24,93,.04),rgba(124,58,237,.02));border-bottom-color:rgba(190,24,93,.12)}
+.ch-l{display:flex;flex-direction:column;gap:1px}
+.ct{font-size:12px;font-weight:700;color:var(--t0)}
+.cs{font-size:10px;color:var(--ts)}
+.cb{padding:12px 14px}
+.ctag{font-size:9px;font-family:'JetBrains Mono',monospace;padding:2px 7px;border-radius:4px;font-weight:600}
+.cb-b{background:var(--bpale);color:var(--b1)}
+.cb-r{background:var(--rpale);color:var(--r2)}
+.cb-g{background:var(--gpale);color:var(--g1)}
+.cb-a{background:var(--apale);color:var(--a1)}
+.cb-p{background:var(--ppale);color:var(--p1)}
+.cb-v{background:var(--vpale);color:var(--v1)}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:12px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:11px}
+.g6040{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-bottom:12px}
+.g7030{display:grid;grid-template-columns:7fr 3fr;gap:12px;margin-bottom:12px}
+
+/* ── TABLE ── */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+thead tr{background:var(--s2)}
+th{padding:6px 10px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--ts);border-bottom:2px solid var(--bd);white-space:nowrap;font-weight:600;cursor:pointer;user-select:none}
+th:hover{color:var(--b1)}
+/* Pink header for C/A tables */
+.th-ca{background:linear-gradient(90deg,rgba(190,24,93,.06),rgba(124,58,237,.03)) !important}
+.th-ca th{border-bottom-color:rgba(190,24,93,.2);}
+.th-ca th:hover{color:var(--p1)}
+th.tc,td.tc{text-align:center}
+th.tr,td.tr{text-align:right}
+td{padding:6px 10px;border-bottom:1px solid var(--bd);color:var(--tx);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--s2)}
+.tr-crit td{background:rgba(220,38,38,.03)!important}
+.tr-crit:hover td{background:rgba(220,38,38,.06)!important}
+.tr-ca:hover td{background:rgba(190,24,93,.04)!important}
+.er{cursor:pointer}
+.er:hover td{background:var(--bpale)!important}
+.er td:first-child::before{content:'▶';font-size:7px;color:var(--tm);margin-right:5px;display:inline-block;transition:transform .13s}
+.er.open td:first-child::before{transform:rotate(90deg);color:var(--b1)}
+.sr{display:none}
+.sr.open{display:table-row;animation:pgIn .14s ease}
+.sr td{padding:0;background:var(--bg2)!important}
+.sr-in{padding:9px 13px;border-left:3px solid var(--b3)}
+.sr-in-ca{border-left-color:var(--p2) !important}
+.tbn{font-weight:600;color:var(--t0)}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px}
+
+/* ── BADGE ── */
+.bdg{display:inline-flex;align-items:center;padding:1.5px 7px;border-radius:20px;font-size:9.5px;font-weight:700;font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.bok{background:var(--gpale);color:var(--g1);border:1px solid var(--gbrd)}
+.bwrn{background:var(--apale);color:var(--a1);border:1px solid var(--abrd)}
+.bbad{background:var(--rpale);color:var(--r2);border:1px solid var(--rbrd)}
+.binfo{background:var(--bpale);color:var(--b1);border:1px solid #c0d0f8}
+.bpink{background:var(--ppale);color:var(--p1);border:1px solid var(--pbrd)}
+.bvio{background:var(--vpale);color:var(--v1);border:1px solid var(--vbrd)}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;display:inline-block}
+.dok{background:var(--g3)}.dwrn{background:var(--a3)}.derr{background:var(--r3)}.dpink{background:var(--p2)}
+
+/* ── BAR ── */
+.br{display:flex;align-items:center;gap:6px}
+.bt{height:5px;flex:1;background:var(--bg3);border-radius:3px;overflow:hidden;min-width:40px}
+.bf{height:100%;border-radius:3px}
+.bfb{background:linear-gradient(90deg,var(--b1),var(--b3))}
+.bfg{background:linear-gradient(90deg,var(--g1),var(--g3))}
+.bfr{background:linear-gradient(90deg,var(--r1),var(--r3))}
+.bfa{background:linear-gradient(90deg,var(--a1),var(--a3))}
+.bfp{background:linear-gradient(90deg,var(--p1),var(--p2))}
+
+/* ── CHART BOX ── */
+.cbox{position:relative;width:100%}
+.h120{height:120px}.h140{height:140px}.h160{height:160px}.h180{height:180px}.h200{height:200px}.h220{height:220px}
+
+/* ── REASON CODE PILLS ── */
+.rc-pill{display:inline-flex;align-items:center;gap:3px;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.rp-td{background:rgba(220,38,38,.1);color:var(--r2);border:1px solid rgba(220,38,38,.2)}
+.rp-bd{background:rgba(217,119,6,.1);color:var(--a1);border:1px solid rgba(217,119,6,.2)}
+.rp-ca{background:rgba(190,24,93,.1);color:var(--p1);border:1px solid rgba(190,24,93,.2)}
+
+/* ── FLAG GRID ── */
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.fc{border-radius:var(--r3px);padding:12px 13px;border:1.5px solid;cursor:pointer;transition:.13s;display:flex;flex-direction:column;gap:8px}
+.fc:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+.fc-H{background:var(--rpale);border-color:var(--rbrd)}
+.fc-M{background:var(--apale);border-color:var(--abrd)}
+.fc-P{background:var(--ppale);border-color:var(--pbrd)}
+.fc-AI{background:var(--vpale);border-color:var(--vbrd)}
+.fc-L{background:var(--gpale);border-color:var(--gbrd)}
+.fc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.fc-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.fc-H .fc-ico{background:linear-gradient(135deg,var(--r2),var(--r3));box-shadow:0 2px 8px rgba(220,38,38,.3)}
+.fc-M .fc-ico{background:linear-gradient(135deg,var(--a2),var(--a3));box-shadow:0 2px 8px rgba(217,119,6,.3)}
+.fc-P .fc-ico{background:linear-gradient(135deg,var(--p1),var(--p2));box-shadow:0 2px 8px rgba(190,24,93,.3)}
+.fc-AI .fc-ico{background:linear-gradient(135deg,var(--v2),var(--v3));box-shadow:0 2px 8px rgba(124,58,237,.3)}
+.fc-L .fc-ico{background:linear-gradient(135deg,var(--g2),var(--g3));box-shadow:0 2px 8px rgba(24,160,80,.3)}
+.fc-sev{font-size:8.5px;font-weight:800;padding:2px 7px;border-radius:10px;font-family:'JetBrains Mono',monospace}
+.fc-H .fc-sev{background:var(--r2);color:#fff}
+.fc-M .fc-sev{background:var(--a2);color:#fff}
+.fc-P .fc-sev{background:var(--p1);color:#fff}
+.fc-AI .fc-sev{background:var(--v2);color:#fff}
+.fc-L .fc-sev{background:var(--g2);color:#fff}
+.fc-title{font-size:11.5px;font-weight:700;color:var(--t0);line-height:1.35;margin-bottom:3px}
+.fc-desc{font-size:10.5px;color:var(--ts);line-height:1.45}
+.fc-meta{font-size:9px;color:var(--tm);font-family:'JetBrains Mono',monospace;margin-top:4px}
+.fc-btn{padding:6px 10px;border-radius:6px;font-size:10.5px;font-weight:700;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:.12s}
+.fc-H .fc-btn{background:var(--r2);color:#fff}
+.fc-M .fc-btn{background:var(--a2);color:#fff}
+.fc-P .fc-btn{background:var(--p1);color:#fff}
+.fc-AI .fc-btn{background:var(--v2);color:#fff}
+.fc-L .fc-btn{background:var(--g2);color:#fff}
+
+/* ── INSIGHTS PANEL ── */
+.ins-panel{background:linear-gradient(150deg,var(--n0) 0%,var(--n2) 100%);border-radius:var(--r3px);padding:13px 15px;color:#fff;border:1px solid rgba(255,255,255,.06)}
+.ins-hdr{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.35);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.ins-hdr::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+.ins-item{display:flex;align-items:flex-start;gap:8px;background:rgba(255,255,255,.06);border-radius:7px;padding:8px 9px;margin-bottom:5px;cursor:pointer;transition:.12s;border:1px solid rgba(255,255,255,.05)}
+.ins-item:hover{background:rgba(255,255,255,.12)}
+.ins-item:last-child{margin-bottom:0}
+.ins-ico{font-size:13px;flex-shrink:0;margin-top:1px}
+.ins-t{font-size:10.5px;font-weight:600;line-height:1.3;margin-bottom:1px}
+.ins-d{font-size:9px;color:rgba(255,255,255,.5);line-height:1.4}
+.ins-a{font-size:8.5px;font-weight:700;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.4px;margin-top:3px}
+
+/* ── MODAL ── */
+.mov{display:none;position:fixed;inset:0;z-index:999;background:rgba(5,14,40,.45);backdrop-filter:blur(6px);justify-content:center;align-items:center}
+.mov.open{display:flex}
+.modal{background:var(--s0);border:1.5px solid var(--bd);border-radius:var(--r4px);width:min(900px,94vw);max-height:88vh;display:flex;flex-direction:column;box-shadow:var(--sh4)}
+.mhdr{padding:13px 19px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:9px;background:var(--s1);border-radius:var(--r4px) var(--r4px) 0 0}
+.mt{font-size:13.5px;font-weight:700;color:var(--t0);flex:1}
+.mcls{width:27px;height:27px;border-radius:6px;background:var(--bg2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;color:var(--ts);border:1px solid var(--bd);transition:.12s}
+.mcls:hover{background:var(--rpale);color:var(--r2)}
+.mbody{padding:17px 19px;overflow-y:auto;flex:1}
+.mftr{padding:11px 19px;border-top:1px solid var(--bd);display:flex;gap:7px;justify-content:flex-end;background:var(--s1);border-radius:0 0 var(--r4px) var(--r4px)}
+.mbtn{padding:5px 15px;border-radius:6px;font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid;transition:.12s;font-family:'Inter',sans-serif}
+.mbp{background:var(--b1);color:#fff;border-color:var(--b1)}.mbp:hover{background:var(--b2)}
+.mbs{background:var(--s0);color:var(--tx);border-color:var(--bd2)}.mbs:hover{background:var(--bg2)}
+.mbpp{background:var(--p1);color:#fff;border-color:var(--p1)}.mbpp:hover{background:var(--p2)}
+
+/* ── PRODUCT SUMMARY CARDS ── */
+.pcard{background:var(--s0);border:1.5px solid var(--bd);border-radius:var(--r3px);overflow:hidden;cursor:pointer;transition:.14s;box-shadow:var(--sh1)}
+.pcard:hover{box-shadow:var(--sh3);transform:translateY(-2px);border-color:var(--bd2)}
+.pcard-top{height:3.5px;width:100%}
+.pcard-hdr{padding:10px 13px 7px;border-bottom:1px solid var(--bd);background:var(--s1);display:flex;align-items:flex-start;justify-content:space-between}
+.pcard-name{font-size:13px;font-weight:700;color:var(--t0)}
+.pcard-scope{font-size:8.5px;font-family:'JetBrains Mono',monospace;color:var(--tm);background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:1px 7px;margin-top:3px;display:inline-block}
+.pcard-body{padding:9px 13px}
+.pm-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.pm-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.pm{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r2px);padding:7px 9px}
+.pm-lbl{font-size:8px;font-weight:600;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.4px;color:var(--tm);margin-bottom:2px}
+.pm-val{font-size:16px;font-weight:800;color:var(--t0);letter-spacing:-.3px}
+.pm-sub{font-size:9.5px;color:var(--ts);margin-top:1px}
+.aging-strip{display:flex;gap:3px;margin-top:2px}
+.ag-cell{flex:1;border-radius:6px;padding:5px 6px;text-align:center;border:1px solid}
+.ag0{background:#f0fdf4;border-color:#bbf7d0}.ag1{background:var(--apale);border-color:var(--abrd)}
+.ag2{background:#fff7ed;border-color:#fed7aa}.ag3{background:var(--rpale);border-color:var(--rbrd)}
+.ag-lbl{font-size:7.5px;font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:.3px}
+.ag0 .ag-lbl{color:var(--g1)}.ag1 .ag-lbl{color:var(--a1)}.ag2 .ag-lbl{color:#c2410c}.ag3 .ag-lbl{color:var(--r1)}
+.ag-val{font-size:12px;font-weight:800;margin-top:1px}
+.ag0 .ag-val{color:var(--g2)}.ag1 .ag-val{color:var(--a2)}.ag2 .ag-val{color:#ea580c}.ag3 .ag-val{color:var(--r2)}
+.pcard-footer{margin:0 13px 10px;padding:6px 9px;border-radius:7px;border:1px solid;display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:500}
+.pf-r{background:var(--rpale);border-color:var(--rbrd)}.pf-a{background:var(--apale);border-color:var(--abrd)}.pf-g{background:var(--gpale);border-color:var(--gbrd)}
+.pf-r .pcard-footer-text{color:var(--r1)}.pf-a .pcard-footer-text{color:var(--a1)}.pf-g .pcard-footer-text{color:var(--g1)}
+.pf-btn{padding:2px 8px;border:none;border-radius:4px;font-size:9px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif}
+.pf-r .pf-btn{background:var(--r2);color:#fff}.pf-a .pf-btn{background:var(--a2);color:#fff}.pf-g .pf-btn{background:var(--g2);color:#fff}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="hdr">
+  <div class="hdr-brand">
+    <div class="brand-mark">NP</div>
+    <div><div class="brand-name">NACH</div><div class="brand-sub">Ops · Model 2.0</div></div>
+  </div>
+  <div class="hdr-mid">
+    <div class="hdr-pg-title" id="hPgT">Summary Overview</div>
+    <div class="hdr-sep"></div>
+    <div class="hdr-bc" id="hBc">All Products · FTD</div>
+  </div>
+  <div class="hdr-right">
+    <select class="hfl"><option>All Banks</option><option>SBIN</option><option>HDFC</option><option>ICIC</option><option>PUNB</option><option>BARB</option><option>UTIB</option><option>IPPB</option><option>BKID</option><option>IDIB</option><option>CNRB</option></select>
+    <select class="hfl"><option>All Products</option><option>APB</option><option>ACH CR</option><option>ACH DR</option><option>AV</option><option>eMandate</option><option>MMS</option><option>BASE</option><option>NACH API</option><option>Cancel/Amendment</option></select>
+    <div class="per-grp" id="gPer">
+      <div class="pp on" onclick="sP(this,'gPer')">FTD</div>
+      <div class="pp" onclick="sP(this,'gPer')">MTD</div>
+      <div class="pp" onclick="sP(this,'gPer')">YTD</div>
+      <div class="pp" onclick="sP(this,'gPer')">Custom</div>
+    </div>
+    <div class="hdr-sep2"></div>
+    <button class="hbtn hbtn-o" onclick="exp('xlsx')">⬇ Excel</button>
+    <button class="hbtn hbtn-g" onclick="exp('pdf')">⬇ PDF</button>
+    <div class="hdr-sep2"></div>
+    <div class="live"><div class="lpulse"></div>LIVE</div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px">
+      <div class="hdr-time" id="hTime"></div>
+      <div class="hdr-date" id="hDate"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ SHELL ═══ -->
+<div class="shell">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-alert" onclick="nav('redflags')">
+    <div class="sb-al-ico">🚩</div>
+    <div style="flex:1"><div class="sb-al-t">Active Red Flags</div><div class="sb-al-s">6 High · 3 Medium · 2 AI</div></div>
+    <div class="sb-al-badge" id="rfBadge">11</div>
+  </div>
+
+  <div class="sb-grp">
+    <div class="sb-lbl">Overview</div>
+    <div class="si on" id="si-summary" onclick="nav('summary')"><div class="si-ic">◈</div>Summary</div>
+  </div>
+  <div class="sb-div"></div>
+  <div class="sb-grp">
+    <div class="sb-lbl">APB · ACH · AV</div>
+    <div class="si" id="si-apb" onclick="nav('apb')"><div class="si-ic">⊙</div>APB<span class="si-bdg sib-r">⚠</span></div>
+    <div class="si" id="si-achcr" onclick="nav('achcr')"><div class="si-ic">↑</div>ACH CR</div>
+    <div class="si" id="si-achdr" onclick="nav('achdr')"><div class="si-ic">↓</div>ACH DR<span class="si-bdg sib-a">⚠</span></div>
+    <div class="si" id="si-av" onclick="nav('av')"><div class="si-ic">✓</div>AV<span class="si-bdg sib-a">⚠</span></div>
+  </div>
+  <div class="sb-div"></div>
+  <div class="sb-grp">
+    <div class="sb-lbl">Mandates</div>
+    <div class="si" id="si-emandate" onclick="nav('emandate')"><div class="si-ic">↺</div>eMandate<span class="si-bdg sib-a">⚠</span></div>
+    <div class="si" id="si-mms" onclick="nav('mms')"><div class="si-ic">⊞</div>MMS</div>
+  </div>
+  <div class="sb-div"></div>
+  <div class="sb-grp">
+    <div class="sb-lbl">API & BASE</div>
+    <div class="si" id="si-api" onclick="nav('api')"><div class="si-ic">⌁</div>NACH API<span class="si-bdg sib-r">⚠</span></div>
+    <div class="si" id="si-base" onclick="nav('base')"><div class="si-ic">⌇</div>BASE</div>
+  </div>
+  <div class="sb-div"></div>
+
+  <!-- ── CANCEL / AMENDMENT — OWN GROUP ── -->
+  <div class="sb-grp">
+    <div class="sb-lbl" style="color:rgba(249,168,212,.4)">Cancel / Amendment</div>
+    <div class="si si-ca" id="si-ca" onclick="nav('ca')">
+      <div class="si-ic" style="font-size:12px">✕/✎</div>Cancel / Amendment
+      <span class="si-bdg sib-p">⚠</span>
+    </div>
+  </div>
+
+  <div class="sb-div"></div>
+  <div class="sb-grp">
+    <div class="sb-lbl">Intelligence</div>
+    <div class="si" id="si-redflags" onclick="nav('redflags')"><div class="si-ic">⚠</div>Red Flags<span class="si-bdg sib-r" id="rfSbC">11</span></div>
+    <div class="si" id="si-bankwise" onclick="nav('bankwise')"><div class="si-ic">🏦</div>Bank-wise</div>
+    <div class="si" id="si-letters" onclick="nav('letters')"><div class="si-ic">✉</div>Perf. Letters</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ════ SUMMARY ════ -->
+<div class="pg on" id="pg-summary">
+  <div class="ab ab-r">
+    <div class="ab-ico">🔴</div>
+    <div class="ab-body">
+      <div class="ab-title">6 Critical Issues — Immediate Action Required</div>
+      <div class="ab-desc">APB Pendency Aging T+2 elevated · ACH DR T+1 SLA breached · AV Expired ↑6% · eMandate Aadhaar Rejected surge · NACH API Technical Decline spike · Cancel/Amendment Decline elevated — see dedicated tab</div>
+    </div>
+    <button class="ab-btn" onclick="nav('redflags')">View All →</button>
+  </div>
+
+  <div class="sec"><div class="sec-acc sa-b"></div><div class="sec-title">APB · ACH CR · ACH DR</div><div class="sec-rule"></div><div class="sec-note">Pendency · Pendency Aging · Deemed only</div></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:13px" id="g1"></div>
+
+  <div class="sec"><div class="sec-acc sa-b"></div><div class="sec-title">AV · eMandate · MMS</div><div class="sec-rule"></div><div class="sec-note">AV: Expired only · eMandate/MMS: Initiated · Accepted · Rejected</div></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:13px" id="g2"></div>
+
+  <!-- Cancel/Amendment summary card — standalone -->
+  <div class="sec"><div class="sec-acc sa-p"></div><div class="sec-title" style="color:var(--p1)">Cancel / Amendment</div><div class="sec-rule"></div><div class="sec-note">Separate dedicated tab in sidebar · Click for full analysis</div></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px">
+    <div class="card card-ca" style="cursor:pointer" onclick="nav('ca')">
+      <div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Cancel Mandates (FTD)</div></div>
+      <div class="cb">
+        <div style="font-size:22px;font-weight:800;color:var(--p1);letter-spacing:-.5px">12,840</div>
+        <div style="font-size:10px;color:var(--ts);margin-top:3px;display:flex;align-items:center;gap:5px">Declined: <strong style="color:var(--r2)">2,142</strong> <span class="chip cw">Decline%: 16.7%</span></div>
+      </div>
+    </div>
+    <div class="card card-ca" style="cursor:pointer" onclick="nav('ca')">
+      <div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Amendment Requests (FTD)</div></div>
+      <div class="cb">
+        <div style="font-size:22px;font-weight:800;color:var(--p1);letter-spacing:-.5px">4,280</div>
+        <div style="font-size:10px;color:var(--ts);margin-top:3px;display:flex;align-items:center;gap:5px">Declined: <strong style="color:var(--r2)">684</strong> <span class="chip cw">Decline%: 16.0%</span></div>
+      </div>
+    </div>
+    <div class="card card-ca" style="cursor:pointer" onclick="nav('ca')">
+      <div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Top Decline Code — Cancel</div></div>
+      <div class="cb">
+        <div style="margin-bottom:4px"><span class="rc-pill rp-ca">Code 211</span></div>
+        <div style="font-size:10.5px;color:var(--ts)">Late Response — Bank API timeout</div>
+        <div style="font-size:9.5px;color:var(--p1);font-weight:600;margin-top:4px">IDIB · BARB · PUNB top offenders</div>
+      </div>
+    </div>
+    <div class="card card-ca" style="cursor:pointer" onclick="nav('ca')">
+      <div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Top Decline Code — Amendment</div></div>
+      <div class="cb">
+        <div style="margin-bottom:4px"><span class="rc-pill rp-ca">Code 123</span></div>
+        <div style="font-size:10.5px;color:var(--ts)">RespData tag missing — Format error</div>
+        <div style="font-size:9.5px;color:var(--p1);font-weight:600;margin-top:4px">BARB · ICIC · UTIB top offenders</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g7030">
+    <div>
+      <div class="card"><div class="ch"><div class="ct">Pendency — MTD Day-wise (APB · ACH CR · ACH DR)</div><span class="ctag cb-b">MTD</span></div><div class="cb"><div class="cbox h160"><canvas id="sPendC"></canvas></div></div></div>
+      <div class="card"><div class="ch"><div class="ct">Deemed — MTD Day-wise (APB · ACH CR · ACH DR)</div><span class="ctag cb-a">MTD</span></div><div class="cb"><div class="cbox h120"><canvas id="sDeemedC"></canvas></div></div></div>
+    </div>
+    <div class="ins-panel"><div class="ins-hdr">⚡ Top Issues Today</div><div id="insL"></div></div>
+  </div>
+
+  <div class="sec mt"><div class="sec-acc sa-b"></div><div class="sec-title">Period-over-Period Comparison</div><div class="sec-rule"></div><div class="sec-note">Applicable fields per product only</div></div>
+  <div class="card">
+    <div class="ch"><div class="ct">All Products — PoP Table</div><span class="ctag cb-g">PoP</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Product</th><th class="tr">Pendency (FTD)</th><th class="tr">Pendency (MTD)</th><th class="tc">Δ</th><th class="tr">Deemed (FTD)</th><th class="tr">Deemed (MTD)</th><th class="tc">Δ</th><th class="tr">Expired (FTD)</th><th class="tr">Expired (MTD)</th><th class="tc">Δ</th><th class="tc">T+1</th><th class="tc">T+2</th><th class="tc">T+3+</th><th class="tc">Status</th></tr></thead>
+      <tbody id="popTb"></tbody>
+    </table></div>
+  </div>
+</div>
+
+
+
+  <!-- ════ CANCEL / AMENDMENT — DEDICATED STANDALONE PAGE ════ -->
+<div class="pg" id="pg-ca">
+
+  <!-- Distinct page identity header -->
+  <div class="ca-page-header">
+    <div class="ca-page-icon">✕/✎</div>
+    <div>
+      <div class="ca-page-title">Cancel / Amendment</div>
+      <div class="ca-page-sub">Dedicated analysis of mandate cancellation and amendment requests · Decline reason codes (Code 211, Code 123) · Bank-wise tracking · MTD/YTD trends · No mixing with API or BASE performance data</div>
+    </div>
+  </div>
+
+  <!-- Sub-tabs: Cancel | Amendment | Bank-wise | Reason Codes | Trend -->
+  <div class="sec"><div class="sec-acc sa-p"></div>
+    <div class="sec-stabs" id="caTabs">
+      <div class="stab stab-p on" onclick="swCA('cancel',this)">Cancel Mandates</div>
+      <div class="stab stab-p" onclick="swCA('amendment',this)">Amendment</div>
+      <div class="stab stab-p" onclick="swCA('bankwise',this)">Bank-wise</div>
+      <div class="stab stab-p" onclick="swCA('rc',this)">Reason Codes</div>
+      <div class="stab stab-p" onclick="swCA('trend',this)">MTD / YTD Trend</div>
+    </div>
+    <div class="sec-rule"></div>
+  </div>
+
+  <!-- ── CANCEL MANDATES TAB ── -->
+  <div id="cav-cancel">
+    <div class="ab ab-p">
+      <div class="ab-ico">🔴</div>
+      <div class="ab-body">
+        <div class="ab-title">Cancel Mandate Decline Rate: 16.7% · Code 211 (Late Response) = primary driver · 3 banks above threshold</div>
+        <div class="ab-desc">IDIB, BARB, PUNB collectively account for 62% of cancel declines. CBS batch job timing conflict suspected at IDIB. Bank API response timeout causing cancellation failure.</div>
+      </div>
+      <button class="ab-btn" onclick="openModal('letter','Cancel Mandates')">Draft Letter →</button>
+    </div>
+
+    <div class="ks">
+      <div class="kb kb-p"><div class="kb-lbl">Cancel Mandates Initiated (FTD)</div><div class="kb-val">12,840</div><div class="kb-hint"><span class="chip cn">FTD</span></div><div class="kb-subs"><div><div class="kb-sl">MTD</div><div class="kb-sv">2.56L</div></div><div><div class="kb-sl">YTD</div><div class="kb-sv">30.7L</div></div></div></div>
+      <div class="kb kb-r"><div class="kb-lbl">Cancel Mandates Declined (FTD)</div><div class="kb-val">2,142</div><div class="kb-hint"><span class="chip cw">Decline%: 16.7%</span></div><div class="kb-subs"><div><div class="kb-sl">MTD</div><div class="kb-sv">42,840</div></div><div><div class="kb-sl">YTD</div><div class="kb-sv">5.14L</div></div></div></div>
+      <div class="kb kb-g"><div class="kb-lbl">Cancel Mandates Processed (FTD)</div><div class="kb-val">10,698</div><div class="kb-hint"><span class="chip cu">Process%: 83.3%</span></div></div>
+      <div class="kb kb-a"><div class="kb-lbl">Decline% vs Prev Day</div><div class="kb-val sm">16.7%</div><div class="kb-hint"><span class="chip cw">↑ 3.2pp vs prev</span></div></div>
+      <div class="kb kb-r"><div class="kb-lbl">Banks Above Threshold (15%)</div><div class="kb-val sm">3 Banks</div><div class="kb-hint"><span class="chip cd">IDIB · BARB · PUNB</span></div></div>
+    </div>
+
+    <div class="g2">
+      <div class="card card-ca">
+        <div class="ch ch-ca"><div class="ch-l"><div class="ct" style="color:var(--p1)">Cancel Mandates — Initiated vs Declined (MTD Day-wise)</div></div><span class="ctag cb-p">MTD</span></div>
+        <div class="cb"><div class="cbox h200"><canvas id="caCancelMtd"></canvas></div></div>
+      </div>
+      <div class="card card-ca">
+        <div class="ch ch-ca"><div class="ch-l"><div class="ct" style="color:var(--p1)">Cancel Decline Reason Distribution</div><div class="cs">MTD · Code 211 vs Code 123 vs Other</div></div><span class="ctag cb-p">RC Split</span></div>
+        <div class="cb"><div class="cbox h200"><canvas id="caCancelPie"></canvas></div></div>
+      </div>
+    </div>
+
+    <!-- Bank-wise cancel table -->
+    <div class="card card-ca">
+      <div class="ch ch-ca">
+        <div class="ch-l"><div class="ct" style="color:var(--p1)">Bank-wise Cancel Mandate Tracking — Sorted by Decline% descending</div><div class="cs">Click row → Code-level breakdown · Red rows = above 15% threshold</div></div>
+        <div style="display:flex;gap:6px">
+          <span class="ctag cb-p">Bank × Code</span>
+          <button style="padding:4px 10px;background:var(--p1);color:#fff;border:none;border-radius:5px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif" onclick="openModal('letter','Cancel Mandates')">✉ Bulk Letter</button>
+        </div>
+      </div>
+      <div class="tw"><table>
+        <thead class="th-ca"><tr>
+          <th>#</th><th>IFN Code</th><th>Bank Name</th>
+          <th class="tr">Cancel Initiated (FTD)</th><th class="tr">Cancel Initiated (MTD)</th>
+          <th class="tr">Cancel Declined (FTD)</th><th class="tr">Cancel Declined (MTD)</th>
+          <th class="tc">Decline% (FTD)</th><th class="tc">Decline% (MTD)</th>
+          <th class="tc">vs Threshold (15%)</th>
+          <th class="tc">Top Decline Code</th><th class="tc">2nd Code</th>
+          <th class="tc">MoM Trend</th><th class="tc">Action</th>
+        </tr></thead>
+        <tbody id="caCancelBankTb"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- ── AMENDMENT TAB ── -->
+  <div id="cav-amendment" style="display:none">
+    <div class="ab ab-p">
+      <div class="ab-ico">✎</div>
+      <div class="ab-body">
+        <div class="ab-title">Amendment Decline Rate: 16.0% · Code 123 (RespData tag missing) = primary driver · Bank API SDK non-compliance</div>
+        <div class="ab-desc">BARB, ICIC, UTIB driving Code 123 failures. Bank SDK not including RespData tag in API response — format non-compliance. Developer advisory issued.</div>
+      </div>
+      <button class="ab-btn" onclick="openModal('letter','Amendment')">Draft Letter →</button>
+    </div>
+
+    <div class="ks">
+      <div class="kb kb-p"><div class="kb-lbl">Amendment Requests (FTD)</div><div class="kb-val">4,280</div><div class="kb-subs"><div><div class="kb-sl">MTD</div><div class="kb-sv">85,600</div></div><div><div class="kb-sl">YTD</div><div class="kb-sv">10.3L</div></div></div></div>
+      <div class="kb kb-r"><div class="kb-lbl">Amendment Declined (FTD)</div><div class="kb-val">684</div><div class="kb-hint"><span class="chip cw">Decline%: 16.0%</span></div><div class="kb-subs"><div><div class="kb-sl">MTD</div><div class="kb-sv">13,696</div></div></div></div>
+      <div class="kb kb-g"><div class="kb-lbl">Amendment Processed (FTD)</div><div class="kb-val">3,596</div><div class="kb-hint"><span class="chip cu">Process%: 84.0%</span></div></div>
+      <div class="kb kb-a"><div class="kb-lbl">Decline% vs Prev Day</div><div class="kb-val sm">16.0%</div><div class="kb-hint"><span class="chip cw">↑ 2.0pp</span></div></div>
+      <div class="kb kb-r"><div class="kb-lbl">Banks Above Threshold (15%)</div><div class="kb-val sm">3 Banks</div><div class="kb-hint"><span class="chip cd">BARB · ICIC · UTIB</span></div></div>
+    </div>
+
+    <div class="g2">
+      <div class="card card-ca">
+        <div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Amendment — Initiated vs Declined (MTD Day-wise)</div><span class="ctag cb-p">MTD</span></div>
+        <div class="cb"><div class="cbox h200"><canvas id="caAmendMtd"></canvas></div></div>
+      </div>
+      <div class="card card-ca">
+        <div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Amendment Decline Reason Distribution</div></div>
+        <div class="cb"><div class="cbox h200"><canvas id="caAmendPie"></canvas></div></div>
+      </div>
+    </div>
+
+    <div class="card card-ca">
+      <div class="ch ch-ca"><div class="ch-l"><div class="ct" style="color:var(--p1)">Bank-wise Amendment Tracking</div><div class="cs">Click row → Code-level breakdown</div></div><span class="ctag cb-p">Bank × Code</span></div>
+      <div class="tw"><table>
+        <thead class="th-ca"><tr>
+          <th>#</th><th>IFN Code</th><th>Bank Name</th>
+          <th class="tr">Amend Requested (FTD)</th><th class="tr">Amend Requested (MTD)</th>
+          <th class="tr">Amend Declined (FTD)</th><th class="tr">Amend Declined (MTD)</th>
+          <th class="tc">Decline% (FTD)</th><th class="tc">Decline% (MTD)</th>
+          <th class="tc">vs Threshold</th>
+          <th class="tc">Top Decline Code</th>
+          <th class="tc">MoM Trend</th><th class="tc">Action</th>
+        </tr></thead>
+        <tbody id="caAmendBankTb"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- ── BANK-WISE COMBINED TAB ── -->
+  <div id="cav-bankwise" style="display:none">
+    <div class="sec"><div class="sec-acc sa-p"></div><div class="sec-title" style="color:var(--p1)">Bank-wise — Cancel Mandates + Amendment Combined View</div><div class="sec-rule"></div><div class="sec-note">All banks · Cancel Initiated · Cancel Declined · Cancel Decline% · Amendment Initiated · Amendment Declined · Amendment Decline%</div></div>
+    <div class="card card-ca">
+      <div class="ch ch-ca"><div class="ch-l"><div class="ct" style="color:var(--p1)">Bank-wise Cancel &amp; Amendment Combined</div><div class="cs">Sorted by total decline count descending · Click row → full code breakdown</div></div><span class="ctag cb-p">Full Matrix</span></div>
+      <div class="tw"><table>
+        <thead class="th-ca"><tr>
+          <th>#</th><th>IFN</th><th>Bank Name</th>
+          <th class="tr">Cancel Initiated</th><th class="tr">Cancel Declined</th><th class="tc">Cancel Dec%</th>
+          <th class="tr">Amend Requested</th><th class="tr">Amend Declined</th><th class="tc">Amend Dec%</th>
+          <th class="tc">Top Cancel Code</th><th class="tc">Top Amend Code</th>
+          <th class="tc">Combined Flag</th>
+        </tr></thead>
+        <tbody id="caBankCombTb"></tbody>
+      </table></div>
+    </div>
+    <div class="g2">
+      <div class="card card-ca"><div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Cancel Decline% — Top 8 Banks</div></div><div class="cb"><div class="cbox h180"><canvas id="caBankBar"></canvas></div></div></div>
+      <div class="card card-ca"><div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Amendment Decline% — Top 8 Banks</div></div><div class="cb"><div class="cbox h180"><canvas id="caAmendBar"></canvas></div></div></div>
+    </div>
+  </div>
+
+  <!-- ── REASON CODES TAB ── -->
+  <div id="cav-rc" style="display:none">
+    <div class="sec"><div class="sec-acc sa-p"></div><div class="sec-title" style="color:var(--p1)">Cancel / Amendment Decline Reason Codes</div><div class="sec-rule"></div><div class="sec-note">All codes applicable to Cancel &amp; Amendment flows only</div></div>
+    <div class="g6040">
+      <div class="card card-ca">
+        <div class="ch ch-ca"><div class="ch-l"><div class="ct" style="color:var(--p1)">All Cancel / Amendment Decline Codes</div><div class="cs">Ranked by MTD volume · Click row → bank-wise contribution</div></div><span class="ctag cb-p">RC Analysis</span></div>
+        <div class="tw"><table>
+          <thead class="th-ca"><tr>
+            <th>#</th><th>Code</th><th>Description</th><th class="tc">Applies To</th>
+            <th class="tr">FTD</th><th class="tr">MTD</th><th class="tc">Share%</th>
+            <th class="tc">Trend</th><th class="tc">Top 3 Banks</th><th class="tc">Root Cause</th><th class="tc">Resolution</th>
+          </tr></thead>
+          <tbody id="caRCTb"></tbody>
+        </table></div>
+      </div>
+      <div>
+        <div class="card card-ca"><div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Code Distribution — Cancel vs Amendment</div></div><div class="cb"><div class="cbox h180"><canvas id="caRCPie"></canvas></div></div></div>
+        <div class="card card-ca"><div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Code 211 vs Code 123 — MTD Trend</div></div><div class="cb"><div class="cbox h140"><canvas id="caRCTrend"></canvas></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MTD / YTD TREND TAB ── -->
+  <div id="cav-trend" style="display:none">
+    <div class="sec"><div class="sec-acc sa-p"></div><div class="sec-title" style="color:var(--p1)">Cancel / Amendment — MTD Day-wise &amp; YTD Month-wise Trends</div><div class="sec-rule"></div></div>
+    <div class="g2">
+      <div class="card card-ca"><div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Cancel &amp; Amendment Decline% — MTD Day-wise</div><span class="ctag cb-p">MTD</span></div><div class="cb"><div class="cbox h200"><canvas id="caTrendMtd"></canvas></div></div></div>
+      <div class="card card-ca"><div class="ch ch-ca"><div class="ct" style="color:var(--p1)">YTD Month-wise — Initiated vs Declined</div><span class="ctag cb-p">YTD</span></div><div class="cb"><div class="cbox h200"><canvas id="caTrendYtd"></canvas></div></div></div>
+    </div>
+    <div class="g2">
+      <div class="card card-ca"><div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Cancel Decline% — 3 Critical Banks MTD</div></div><div class="cb"><div class="cbox h160"><canvas id="caBankTrendLine"></canvas></div></div></div>
+      <div class="card card-ca"><div class="ch ch-ca"><div class="ct" style="color:var(--p1)">Period-over-Period Comparison</div><div class="cs">Cancel &amp; Amendment FTD vs MTD vs YTD</div></div>
+        <div class="tw"><table>
+          <thead class="th-ca"><tr><th>Metric</th><th class="tr">FTD</th><th class="tr">MTD</th><th class="tr">YTD</th><th class="tc">Δ FTD vs Prev</th><th class="tc">Δ MTD vs Prev Mth</th></tr></thead>
+          <tbody id="caPoPTb"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════ NACH API (TD/BD only — NO Cancel/Amendment) ════ -->
+<div class="pg" id="pg-api">
+  <div class="ab ab-r">
+    <div class="ab-ico">🔴</div>
+    <div class="ab-body">
+      <div class="ab-title">NACH API — PUNB Technical Decline spike: 22.4% vs avg 6.0% · Code 536 (Bank CBS Not Responding)</div>
+      <div class="ab-desc">Technical Decline (TD) and Business Decline (BD) only shown here. Cancel/Amendment data is in the dedicated Cancel/Amendment tab.</div>
+    </div>
+    <button class="ab-btn" onclick="openModal('letter','NACH API')">Draft Letter →</button>
+  </div>
+  <div class="sec"><div class="sec-acc sa-b"></div><div class="sec-title">NACH API — Request Count · Success Count · Failure Count · TD% · BD%</div><div class="sec-rule"></div><div class="sec-note">Cancel/Amendment is a separate dedicated tab — not shown here</div></div>
+  <div class="ks">
+    <div class="kb kb-b"><div class="kb-lbl">Request Count (FTD)</div><div class="kb-val">84.2L</div><div class="kb-hint"><span class="chip cu">↑ 4.1%</span></div><div class="kb-subs"><div><div class="kb-sl">MTD</div><div class="kb-sv">16.8Cr</div></div></div></div>
+    <div class="kb kb-g"><div class="kb-lbl">Success Count</div><div class="kb-val">74.8L</div><div class="kb-hint">Success%: 88.8%</div></div>
+    <div class="kb kb-r"><div class="kb-lbl">Failure Count (TD)</div><div class="kb-val">5.4L</div><div class="kb-hint"><span class="chip cd">TD%: 6.4%</span></div></div>
+    <div class="kb kb-a"><div class="kb-lbl">Business Decline (BD)</div><div class="kb-val">4.0L</div><div class="kb-hint">BD%: 4.8%</div></div>
+    <div class="kb kb-v"><div class="kb-lbl">Avg Response Time</div><div class="kb-val sm">248ms</div><div class="kb-hint">P95: 620ms</div></div>
+  </div>
+  <div class="g6040">
+    <div class="card">
+      <div class="ch"><div class="ch-l"><div class="ct">NACH API — TD &amp; BD Reason Codes</div><div class="cs">Technical Decline + Business Decline only · Click row → bank-wise</div></div><span class="ctag cb-r">TD / BD only</span></div>
+      <div class="tw" style="max-height:340px;overflow-y:auto"><table>
+        <thead><tr><th>#</th><th>Code</th><th>Description</th><th class="tc">Type</th><th class="tr">FTD</th><th class="tr">MTD</th><th class="tc">Share%</th><th class="tc">Trend</th><th class="tc">Top Banks</th></tr></thead>
+        <tbody id="apiRCTb"></tbody>
+      </table></div>
+    </div>
+    <div>
+      <div class="card"><div class="ch"><div class="ct">TD vs BD Distribution</div></div><div class="cb"><div class="cbox h160"><canvas id="apiTypePie"></canvas></div></div></div>
+      <div class="card"><div class="ch"><div class="ct">Technical Decline% — MTD Trend</div></div><div class="cb"><div class="cbox h140"><canvas id="apiTFTrend"></canvas></div></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ch-l"><div class="ct">Bank-wise NACH API — Request Count · Success Count · Failure Count · TD% · BD%</div><div class="cs">Cancel/Amendment → see dedicated tab · Click row → code breakdown</div></div><span class="ctag cb-r">Layer 3</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>IFN</th><th>Bank Name</th><th class="tr">Request Count</th><th class="tr">Success Count</th><th class="tr">Failure Count</th><th class="tc">Success%</th><th class="tc">TD%</th><th class="tc">BD%</th><th class="tc">Top TD Code</th><th class="tc">Top BD Code</th><th class="tc">Avg RT</th><th class="tc">Flag</th></tr></thead>
+      <tbody id="apiBankTb"></tbody>
+    </table></div>
+  </div>
+</div>
+
+
+<!-- ════ BASE (TD/BD only — NO Cancel/Amendment) ════ -->
+<div class="pg" id="pg-base">
+  <div class="ab" style="background:linear-gradient(90deg,var(--tpale),#f8fdff);border-color:var(--tbrd)">
+    <div class="ab-ico" style="background:linear-gradient(135deg,var(--t2),var(--t3));box-shadow:0 2px 8px rgba(8,145,178,.3)">ℹ</div>
+    <div class="ab-body">
+      <div class="ab-title" style="color:var(--t1)">BASE — TD &amp; BD shown here · Cancel/Amendment is in dedicated tab</div>
+      <div class="ab-desc">Code B09 (No CBS Data) = top BD · Code 536 (CBS Not Responding) = top TD. Cancel/Amendment data including Code 211/123 is tracked in the separate Cancel/Amendment tab.</div>
+    </div>
+  </div>
+  <div class="sec"><div class="sec-acc sa-b"></div><div class="sec-title">BASE — Request Count · Success Count · Failure Count · TD% · BD%</div><div class="sec-rule"></div><div class="sec-note">Cancel/Amendment → dedicated tab in sidebar</div></div>
+  <div class="ks">
+    <div class="kb kb-b"><div class="kb-lbl">Request Count (FTD)</div><div class="kb-val">42.4L</div><div class="kb-hint"><span class="chip cu">↑ 2.8%</span></div></div>
+    <div class="kb kb-g"><div class="kb-lbl">Success Count</div><div class="kb-val">40.2L</div><div class="kb-hint">Success%: 94.8%</div></div>
+    <div class="kb kb-r"><div class="kb-lbl">TD Count</div><div class="kb-val">1.1L</div><div class="kb-hint"><span class="chip cw">TD%: 2.6%</span></div></div>
+    <div class="kb kb-a"><div class="kb-lbl">BD Count</div><div class="kb-val">1.1L</div><div class="kb-hint">BD%: 2.6%</div></div>
+  </div>
+  <div class="g6040">
+    <div class="card">
+      <div class="ch"><div class="ch-l"><div class="ct">BASE — TD &amp; BD Reason Codes only</div><div class="cs">Cancel/Amendment codes (211, 123) → dedicated tab</div></div><span class="ctag cb-r">TD / BD only</span></div>
+      <div class="tw" style="max-height:300px;overflow-y:auto"><table>
+        <thead><tr><th>#</th><th>Code</th><th>Description</th><th class="tc">Type</th><th class="tr">FTD</th><th class="tr">MTD</th><th class="tc">Share%</th><th class="tc">Top Banks</th><th class="tc">Root Cause</th></tr></thead>
+        <tbody id="baseRCTb"></tbody>
+      </table></div>
+    </div>
+    <div>
+      <div class="card"><div class="ch"><div class="ct">TD vs BD Distribution</div></div><div class="cb"><div class="cbox h160"><canvas id="baseTypePie"></canvas></div></div></div>
+      <div class="card"><div class="ch"><div class="ct">MTD Day-wise — Success / TD / BD</div></div><div class="cb"><div class="cbox h140"><canvas id="baseMtdC"></canvas></div></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ch-l"><div class="ct">Bank-wise BASE — TD% · BD% (Cancel/Amendment → dedicated tab)</div></div><span class="ctag cb-r">Layer 3</span></div>
+    <div class="t
+
+      
   
